@@ -519,13 +519,20 @@ setInterval(()=>{if(!document.hidden&&view!=="week")renderToday()},6e4);
 $("bkOpen").onclick=()=>{$("bkText").value=JSON.stringify({v:1,sessions:[...sessions],thoughts:[...thoughts]});$("bkMsg").textContent="";$("dlgBk").showModal()};
 $("bkClose").onclick=()=>$("dlgBk").close();
 $("bkCopy").onclick=async()=>{const t=$("bkText");t.select();try{await navigator.clipboard.writeText(t.value);$("bkMsg").textContent="Скопировано"}catch(e){$("bkMsg").textContent="Выдели текст и скопируй вручную"}};
+function importBackup(text){
+  const d=JSON.parse(text);let n=0;
+  (d.sessions||[]).forEach(([id,v])=>{if(!sessions.has(id)&&v&&PM[v.p]&&typeof v.s==="number"){sessions.set(id,{p:v.p,s:v.s,e:v.e==null?null:v.e});n++}});
+  (d.thoughts||[]).forEach(([id,v])=>{if(!thoughts.has(id)&&v&&(v.k==="pos"||v.k==="neg"||v.k==="water")&&typeof v.t==="number"){thoughts.set(id,{k:v.k,t:v.t});n++}});
+  persistLocal();render();return n}
 $("bkLoad").onclick=()=>{
-  try{const d=JSON.parse($("bkText").value);let n=0;
-    (d.sessions||[]).forEach(([id,v])=>{if(!sessions.has(id)&&v&&PM[v.p]&&typeof v.s==="number"){sessions.set(id,{p:v.p,s:v.s,e:v.e==null?null:v.e});n++}});
-    (d.thoughts||[]).forEach(([id,v])=>{if(!thoughts.has(id)&&v&&(v.k==="pos"||v.k==="neg"||v.k==="water")&&typeof v.t==="number"){thoughts.set(id,{k:v.k,t:v.t});n++}});
-    persistLocal();render();$("bkMsg").textContent="Добавлено записей: "+n}
+  try{$("bkMsg").textContent="Добавлено записей: "+importBackup($("bkText").value)}
   catch(e){$("bkMsg").textContent="Не получилось прочитать текст. Проверь, что скопировано целиком"}
 };
+// ссылка вида #import=<base64url> добавляет копию данных и убирает себя из адреса
+(function(){const m=location.hash.match(/^#import=(.+)$/);if(!m)return;
+  try{const b=m[1].replace(/-/g,"+").replace(/_/g,"/"),t=new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0)));
+    const n=importBackup(t);history.replaceState(null,"",location.pathname+location.search);setStatus("Добавлено записей: "+n)}
+  catch(e){setStatus("Не получилось загрузить данные из ссылки")}})();
 
 /* ---------- приложение ---------- */
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
