@@ -350,7 +350,7 @@ function dayStats(day,now){
     for(let h=0;h<30;h++){const hs=a-OFFH*36e5+h*36e5,o=Math.min(c[1],hs+36e5)-Math.max(c[0],hs);if(o>0)hours[h%24]+=o}}
   const total=Object.values(per).reduce((x,y)=>x+y.ms,0);
   const exTotal=Object.values(pex).reduce((x,y)=>x+y.ms,0);
-  return {per,pex,pa:{...per,...pex},exTotal,hasAny:all.length>0||exTotal>0,total,wall:union(all),first:all.length?Math.min(...all.map(x=>x[0])):null,last:all.length?Math.max(...all.map(x=>x[1])):null,has:all.length>0,hours};
+  return {per,pex,pa:{...per,...pex},exTotal,hasAny:all.length>0||exTotal>0,total,wall:all.length?Math.max(...all.map(x=>x[1]))-Math.min(...all.map(x=>x[0])):0,first:all.length?Math.min(...all.map(x=>x[0])):null,last:all.length?Math.max(...all.map(x=>x[1])):null,has:all.length>0,hours};
 }
 function drawRing(t){const C=2*Math.PI*100,s=t.pos+t.neg,g=s&&t.pos&&t.neg?6:0;
   const p=s?t.pos/s:.5,q=1-p,set=(id,len,rot)=>{const e=$(id);e.style.strokeDasharray=Math.max(0,len)+" "+C;e.style.transform="rotate("+rot+"deg)";e.style.opacity=s?1:.28};
@@ -413,7 +413,7 @@ function renderToday(){
   const ks=Object.keys(st.per).sort((a,b)=>st.per[b].ms-st.per[a].ms);
   const top=ks[0];
   $("todayHero").innerHTML='<div class="donut">'+donutSvg(ks.map(k=>({c:PM[k].c,v:st.per[k].ms})),st.total)+'<div class="c"><b>'+ks.length+'</b>'+(ks.length===1?"проект":"проектов")+' сегодня</div></div>'
-    +'<div><div class="k"><div>всего по проектам<b class="a" id="heroTotal">'+dur(st.total)+'</b></div><div>на связи<b>'+(st.has?durShort(st.wall):"—")+'</b></div></div>'
+    +'<div><div class="k"><div>активная работа<b class="a" id="heroTotal">'+dur(st.total)+'</b></div><div>на связи<b>'+(st.has?durShort(st.wall):"—")+'</b></div></div>'
     +'<div class="k" style="margin-top:27px"><div>первый старт<b>'+(st.has?hm(st.first):"—")+'</b></div><div>последний стоп<b>'+(st.has?hm(st.last):"—")+'</b></div>'+(top?'<div>больше всего<b style="font-size:17px;color:'+PM[top].c+'">'+PM[top].name+'</b></div>':'')+(st.exTotal?'<div>практики отдельно<b>'+durShort(st.exTotal)+'</b></div>':'')+'</div>'+(ks.length?legendHtml(st.per,st.total):'')+'</div>';
   const t=thoughtStats(d0,d0+DAY);$("nPos").textContent=t.pos;$("nNeg").textContent=t.neg;drawRing(t);drawWater(t.water);$("todayBal").innerHTML=balHtml(t);$("statsBal").innerHTML=balHtml(t);
   const items=[];for(const pid in st.pa)for(const it of st.pa[pid].items)items.push({pid,...it});
@@ -438,9 +438,8 @@ function renderWeek(){
   if(grand){
     const top=order[0],activeDays=stats.filter(s=>s.has).length;
     h+='<div class="hero"><div class="donut">'+donutSvg(order.map(p=>({c:p.c,v:tot[p.id]})),grand)+'<div class="c"><b>'+durShort(grand).replace(" мин","м").replace(" ч ","ч ")+'</b>за неделю</div></div>'
-      +'<div><div class="k"><div>всего по проектам<b class="a">'+durShort(grand)+'</b></div><div>на связи<b>'+durShort(wall)+'</b></div></div>'
+      +'<div><div class="k"><div>активная работа<b class="a">'+durShort(grand)+'</b></div><div>на связи<b>'+durShort(wall)+'</b></div></div>'
       +'<div class="k" style="margin-top:27px"><div>рабочих дней<b>'+activeDays+'</b></div><div>больше всего<b style="font-size:17px;color:'+top.c+'">'+top.name+'</b></div>'+(exWeek?'<div>практики отдельно<b>'+durShort(exWeek)+'</b></div>':'')+'</div></div></div>';
-    if(wall<grand-6e4)h+='<p class="note">Сумма больше времени «на связи» — часть проектов шла одновременно.</p>';
 
     h+='<h2>Кто сколько занял</h2><div class="rep">';
     for(const p of order){const pc=tot[p.id]/grand*100;
@@ -465,7 +464,7 @@ function renderWeek(){
     h+=days.map((d,i)=>{const s=stats[i];
       if(!s.hasAny)return '<div class="day"><div class="dh"><b>'+dLabel(d)+'</b><span>— нет замеров</span></div></div>';
       const ks=Object.keys(s.per).sort((x,y)=>s.per[y].ms-s.per[x].ms),ka=Object.keys(s.pa).sort((x,y)=>s.pa[y].ms-s.pa[x].ms);
-      let x='<div class="day"><div class="dh"><b>'+dLabel(d)+'</b><span>'+(s.has?'проекты '+durShort(s.total)+' · на связи '+durShort(s.wall)+' · '+hm(s.first)+' — '+hm(s.last):'только практики')+(s.exTotal?' · практики '+durShort(s.exTotal):'')+'</span></div>';
+      let x='<div class="day"><div class="dh"><b>'+dLabel(d)+'</b><span>'+(s.has?'активная работа '+durShort(s.total)+' · на связи '+durShort(s.wall)+' · '+hm(s.first)+' — '+hm(s.last):'только практики')+(s.exTotal?' · практики '+durShort(s.exTotal):'')+'</span></div>';
       if(s.has)x+='<div class="bar">'+ks.map(k=>'<i style="width:'+s.per[k].ms/s.total*100+'%;background:'+PM[k].c+'" title="'+PM[k].name+'"></i>').join("")+'</div>'+legendHtml(s.per,s.total);
       x+=laneHtml(s.pa,d);
       x+=ka.map(k=>{const its=s.pa[k].items.slice().sort((p,q)=>p.s-q.s);return '<div class="psess"><b style="color:'+PM[k].c+'">'+PM[k].name+'</b>: старт '+hm(its[0].s)+', конец '+(its[its.length-1].live?'идет':hm(Math.max(...its.map(i=>i.e))))+' · '+its.map(it=>hm(it.s)+'–'+(it.live?'…':hm(it.e))+' <button class="lk" data-edit="'+it.id+'">править</button>').join(' · ')+'</div>'}).join("");
