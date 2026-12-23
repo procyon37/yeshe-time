@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yeshe Time</title>
-<meta name="description" content="Личный трекер времени по проектам">
+<meta name="description" content="Personal time tracker by project">
 <meta name="theme-color" content="#05080f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -189,59 +189,59 @@ dialog .acts{display:flex;gap:9px;margin-top:27px;flex-wrap:wrap}
 <nav><div class="in">
   <b>Yeshe Time</b>
   <div class="tabs">
-    <button class="tab" id="tabToday" aria-selected="true">Сегодня</button>
-    <button class="tab" id="tabStats" aria-selected="false">Статистика</button>
-    <button class="tab" id="tabWeek" aria-selected="false">Неделя</button>
+    <button class="tab" id="tabToday" aria-selected="true">Today</button>
+    <button class="tab" id="tabStats" aria-selected="false">Stats</button>
+    <button class="tab" id="tabWeek" aria-selected="false">Week</button>
   </div>
 </div></nav>
 <div class="wrap">
   <section id="today">
-    <h2>Основные проекты</h2>
+    <h2>Main projects</h2>
     <div class="list" id="mainList"></div>
-    <h2>Для меня</h2>
+    <h2>For me</h2>
     <div class="list" id="otherList"></div>
 
-    <h2>Мысли</h2>
+    <h2>Thoughts</h2>
     <div class="thoughts">
       <div class="ring">
         <svg viewBox="0 0 240 240" aria-hidden="true"><circle class="rb" cx="120" cy="120" r="100"/><circle id="rNeg" class="ra" cx="120" cy="120" r="100" style="stroke:var(--neg)"/><circle id="rPos" class="ra" cx="120" cy="120" r="100" style="stroke:var(--pos)"/></svg>
         <div class="rc"><span id="nNeg" style="color:var(--neg)">0</span><span id="nPos" style="color:var(--pos)">0</span></div>
-        <button class="rh l" data-th="neg" aria-label="Негативная мысль"></button><button class="rh r" data-th="pos" aria-label="Позитивная мысль"></button>
+        <button class="rh l" data-th="neg" aria-label="Negative thought"></button><button class="rh r" data-th="pos" aria-label="Positive thought"></button>
       </div>
-      <div class="rl"><span style="color:var(--neg)">негативные</span><button class="undo" data-undo="last" aria-label="Убрать последнюю">отменить</button><span style="color:var(--pos)">позитивные</span></div>
+      <div class="rl"><span style="color:var(--neg)">negative</span><button class="undo" data-undo="last" aria-label="Remove the last one">undo</button><span style="color:var(--pos)">positive</span></div>
     </div>
     <div class="bal" id="todayBal" hidden></div>
 
-    <h2>Вода</h2>
+    <h2>Water</h2>
     <div class="water">
-      <button class="wbtn" data-th="water" aria-label="Стакан воды"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l-1.4 17a1.5 1.5 0 0 1-1.5 1.4H8.9a1.5 1.5 0 0 1-1.5-1.4z"/><path d="M6.6 10h10.8"/></svg>стакан воды</button>
+      <button class="wbtn" data-th="water" aria-label="Glass of water"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l-1.4 17a1.5 1.5 0 0 1-1.5 1.4H8.9a1.5 1.5 0 0 1-1.5-1.4z"/><path d="M6.6 10h10.8"/></svg>glass of water</button>
       <div class="wg" id="waterGl"></div>
-      <div class="wl"><span id="nWater">0 стаканов</span><button class="undo" data-undo="water" aria-label="Убрать последний стакан">отменить</button></div>
+      <div class="wl"><span id="nWater">0 glasses</span><button class="undo" data-undo="water" aria-label="Remove the last glass">undo</button></div>
     </div>
 
-    <h2>Сегодня <span class="hint">сессии: начало — конец</span></h2>
+    <h2>Today <span class="hint">sessions: start — end</span></h2>
     <div class="log" id="todayLog"></div>
   </section>
 
   <section id="stats" hidden>
     <div class="hero" id="todayHero"></div>
-    <h2>Лента дня <span class="hint">когда шел каждый проект</span></h2>
+    <h2>Day timeline <span class="hint">when each project ran</span></h2>
     <div id="todayTl"></div>
-    <h2>Мысли сегодня</h2>
+    <h2>Thoughts today</h2>
     <div id="statsBal" class="bal"></div>
   </section>
 
   <section id="week" hidden>
     <div class="wk">
-      <button class="btn sm" id="prev" aria-label="Прошлая неделя">←</button>
+      <button class="btn sm" id="prev" aria-label="Previous week">←</button>
       <b id="wkTitle"></b>
-      <button class="btn sm" id="next" aria-label="Следующая неделя">→</button>
+      <button class="btn sm" id="next" aria-label="Next week">→</button>
     </div>
     <div id="weekBody"></div>
   </section>
 
   <p class="status" id="status"></p>
-  <div class="bk"><button class="lk" id="bkOpen">Резервная копия данных</button></div>
+  <div class="bk"><button class="lk" id="bkOpen">Back up data</button></div>
 
   <div class="dedic">
     <svg width="51" height="19" viewBox="0 0 51 19" aria-hidden="true"><g fill="#96FCFC"><path d="M9 3 L10 7 L13 9 L10 11 L9 15 L8 11 L5 9 L8 7Z"/><path d="M25 3 L26 7 L29 9 L26 11 L25 15 L24 11 L21 9 L24 7Z"/><path d="M41 3 L42 7 L45 9 L42 11 L41 15 L40 11 L37 9 L40 7Z"/></g></svg>
@@ -250,25 +250,25 @@ dialog .acts{display:flex;gap:9px;margin-top:27px;flex-wrap:wrap}
 </div>
 
 <dialog id="dlgBk">
-  <b>Резервная копия</b>
-  <label for="bkText">Данные хранятся на этом устройстве. Скопируй их, чтобы перенести на другое, или вставь сюда и нажми «Загрузить».</label>
+  <b>Backup</b>
+  <label for="bkText">Your data is stored on this device. Copy it to move to another one, or paste it here and tap “Load”.</label>
   <textarea id="bkText" spellcheck="false"></textarea>
   <div class="acts">
-    <button class="btn main" id="bkCopy">Скопировать</button>
-    <button class="btn" id="bkLoad">Загрузить</button>
-    <button class="btn" id="bkClose">Закрыть</button>
+    <button class="btn main" id="bkCopy">Copy</button>
+    <button class="btn" id="bkLoad">Load</button>
+    <button class="btn" id="bkClose">Close</button>
   </div>
   <p class="status" id="bkMsg"></p>
 </dialog>
 
 <dialog id="dlg">
-  <b id="dlgTitle">Сессия</b>
-  <label for="dS">Начало</label><input type="datetime-local" id="dS">
-  <label for="dE">Конец (пусто — еще идет)</label><input type="datetime-local" id="dE">
+  <b id="dlgTitle">Session</b>
+  <label for="dS">Start</label><input type="datetime-local" id="dS">
+  <label for="dE">End (empty — still running)</label><input type="datetime-local" id="dE">
   <div class="acts">
-    <button class="btn main" id="dSave">Сохранить</button>
-    <button class="btn" id="dDel">Удалить</button>
-    <button class="btn" id="dCancel">Отмена</button>
+    <button class="btn main" id="dSave">Save</button>
+    <button class="btn" id="dDel">Delete</button>
+    <button class="btn" id="dCancel">Cancel</button>
   </div>
 </dialog>
 
@@ -304,16 +304,16 @@ let thoughts=new Map();   // id -> {k,t}
 let colS=null,colT=null,useDb=false,weekStart=mondayOf(Date.now()),editId=null,view="today";
 
 /* ---------- время ---------- */
-var DAY_H=5,DAY_M=55,OFFH=DAY_H+DAY_M/60; // новый день начинается в 05:55
+var DAY_H=5,DAY_M=55,OFFH=DAY_H+DAY_M/60; // the new day starts at 05:55
 function startOfDay(t){const d=new Date(t);d.setHours(5,55,0,0);if(d.getTime()>t)d.setDate(d.getDate()-1);return d.getTime()}
 function mondayOf(t){const d=new Date(startOfDay(t));d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getTime()}
 function addDays(t,n){const d=new Date(t);d.setDate(d.getDate()+n);return d.getTime()}
 const p2=n=>String(n).padStart(2,"0");
 function hm(t){const d=new Date(t);return p2(d.getHours())+":"+p2(d.getMinutes())}
 function dur(ms){const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/3600)+":"+p2(Math.floor(s%3600/60))+":"+p2(s%60)}
-function durShort(ms){const m=Math.round(ms/6e4);if(m<1)return ms>0?"< 1 мин":"0 мин";const h=Math.floor(m/60);return (h?h+" ч ":"")+(m%60?m%60+" мин":"")}
-const MONTHS=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
-const WD=["вс","пн","вт","ср","чт","пт","сб"];
+function durShort(ms){const m=Math.round(ms/6e4);if(m<1)return ms>0?"< 1 min":"0 min";const h=Math.floor(m/60);return (h?h+"h ":"")+(m%60?m%60+" min":"")}
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const dLabel=t=>{const d=new Date(t);return WD[d.getDay()]+", "+d.getDate()+" "+MONTHS[d.getMonth()]};
 const toLocalInput=t=>{const d=new Date(t);return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+"T"+p2(d.getHours())+":"+p2(d.getMinutes())};
 
@@ -322,10 +322,10 @@ function setStatus(t){$("status").textContent=t}
 function persistLocal(){try{localStorage.setItem("yeshe-timer",JSON.stringify([...sessions]));localStorage.setItem("yeshe-thoughts",JSON.stringify([...thoughts]))}catch(e){}}
 function loadLocal(){try{JSON.parse(localStorage.getItem("yeshe-timer")||"[]").forEach(([k,v])=>sessions.set(k,v));JSON.parse(localStorage.getItem("yeshe-thoughts")||"[]").forEach(([k,v])=>thoughts.set(k,v))}catch(e){}}
 const newId=()=>"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-async function saveS(id){const v=sessions.get(id);persistLocal();if(useDb){try{await colS.doc(id).set({p:v.p,s:v.s,e:v.e==null?null:v.e})}catch(e){setStatus("Не удалось сохранить в базу: "+(e&&e.code||e))}}}
-async function removeS(id){sessions.delete(id);persistLocal();if(useDb){try{await colS.doc(id).delete()}catch(e){setStatus("Не удалось удалить: "+(e&&e.code||e))}}}
-async function saveT(id){const v=thoughts.get(id);persistLocal();if(useDb){try{await colT.doc(id).set({k:v.k,t:v.t})}catch(e){setStatus("Не удалось сохранить: "+(e&&e.code||e))}}}
-async function removeT(id){thoughts.delete(id);persistLocal();if(useDb){try{await colT.doc(id).delete()}catch(e){setStatus("Не удалось удалить: "+(e&&e.code||e))}}}
+async function saveS(id){const v=sessions.get(id);persistLocal();if(useDb){try{await colS.doc(id).set({p:v.p,s:v.s,e:v.e==null?null:v.e})}catch(e){setStatus("Could not save to the database: "+(e&&e.code||e))}}}
+async function removeS(id){sessions.delete(id);persistLocal();if(useDb){try{await colS.doc(id).delete()}catch(e){setStatus("Could not delete: "+(e&&e.code||e))}}}
+async function saveT(id){const v=thoughts.get(id);persistLocal();if(useDb){try{await colT.doc(id).set({k:v.k,t:v.t})}catch(e){setStatus("Could not save: "+(e&&e.code||e))}}}
+async function removeT(id){thoughts.delete(id);persistLocal();if(useDb){try{await colT.doc(id).delete()}catch(e){setStatus("Could not delete: "+(e&&e.code||e))}}}
 
 /* ---------- действия ---------- */
 function running(pid){for(const [id,v] of sessions)if(v.p===pid&&v.e==null)return id;return null}
@@ -358,7 +358,7 @@ function drawRing(t){const C=2*Math.PI*100,s=t.pos+t.neg,g=s&&t.pos&&t.neg?6:0;
   set("rPos",p*C-g,-90);set("rNeg",q*C-g,-90+p*360+(g?g/C*360:0));}
 function drawWater(n){const g='<svg viewBox="0 0 24 30" class="CLS"><path d="M3 2h18l-2 24a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></svg>',m=Math.max(8,n);
   let h="";for(let i=0;i<m;i++)h+=g.replace("CLS",i<n?"f":"");$("waterGl").innerHTML=h;
-  const a=n%10,b=n%100;$("nWater").textContent=n+" "+(b>10&&b<20?"стаканов":a===1?"стакан":a>1&&a<5?"стакана":"стаканов")}
+  $("nWater").textContent=n+" "+(n===1?"glass":"glasses")}
 function thoughtStats(a,b){let pos=0,neg=0,water=0;for(const v of thoughts.values())if(v.t>=a&&v.t<b){v.k==="pos"?pos++:v.k==="water"?water++:neg++}return {pos,neg,water}}
 
 /* ---------- графики ---------- */
@@ -381,15 +381,15 @@ function legendHtml(per,total){
   return '<div class="legend">'+Object.keys(per).sort((a,b)=>per[b].ms-per[a].ms).map(k=>'<span><i class="dot" style="background:'+PM[k].c+'"></i>'+PM[k].name+' '+Math.round(per[k].ms/total*100)+'%</span>').join("")+'</div>';
 }
 function balHtml(t){
-  const s=t.pos+t.neg;if(!s)return '<p class="note">Тапни по кругу, когда заметишь мысль.</p>';
+  const s=t.pos+t.neg;if(!s)return '<p class="note">Tap the circle when you notice a thought.</p>';
   const pc=Math.round(t.pos/s*100);
-  return '<div class="bar"><i style="width:'+t.pos/s*100+'%;background:var(--pos)"></i><i style="width:'+t.neg/s*100+'%;background:var(--neg)"></i></div><p><span>позитивных '+pc+'%</span><span>негативных '+(100-pc)+'%</span></p>';
+  return '<div class="bar"><i style="width:'+t.pos/s*100+'%;background:var(--pos)"></i><i style="width:'+t.neg/s*100+'%;background:var(--neg)"></i></div><p><span>positive '+pc+'%</span><span>negative '+(100-pc)+'%</span></p>';
 }
 
 /* ---------- сегодня ---------- */
 function rowHtml(p){
   return '<div class="row" data-p="'+p.id+'" style="--c:'+p.c+'"><div class="name"><i></i>'+p.name+'</div>'
-   +'<div class="time" data-t="'+p.id+'">0:00:00</div><button class="go" data-go="'+p.id+'">Старт</button>'
+   +'<div class="time" data-t="'+p.id+'">0:00:00</div><button class="go" data-go="'+p.id+'">Start</button>'
    +(p.main?'<div class="mini"><i data-bar="'+p.id+'" style="width:0"></i></div>':'')+'</div>';
 }
 let built=false;
@@ -401,7 +401,7 @@ function tick(){
     const row=document.querySelector('.row[data-p="'+p.id+'"]');if(!row)continue;
     const ms=st.pa[p.id]?st.pa[p.id].ms:0,on=!!running(p.id);
     row.classList.toggle("on",on);
-    row.querySelector(".go").textContent=on?"Стоп":"Старт";
+    row.querySelector(".go").textContent=on?"Stop":"Start";
     row.querySelector(".time").textContent=dur(ms);
     const bar=row.querySelector("[data-bar]");if(bar)bar.style.width=st.total?ms/st.total*100+"%":"0";
   }
@@ -413,13 +413,13 @@ function renderToday(){
   const now=Date.now(),d0=startOfDay(now),st=dayStats(d0,now);
   const ks=Object.keys(st.per).sort((a,b)=>st.per[b].ms-st.per[a].ms);
   const top=ks[0];
-  $("todayHero").innerHTML='<div class="donut">'+donutSvg(ks.map(k=>({c:PM[k].c,v:st.per[k].ms})),st.total)+'<div class="c"><b>'+ks.length+'</b>'+(ks.length===1?"проект":"проектов")+' сегодня</div></div>'
-    +'<div><div class="k"><div>активная работа<b class="a" id="heroTotal">'+dur(st.total)+'</b></div><div>на связи<b>'+(st.has?durShort(st.wall):"—")+'</b></div></div>'
-    +'<div class="k" style="margin-top:27px"><div>первый старт<b>'+(st.has?hm(st.first):"—")+'</b></div><div>последний стоп<b>'+(st.has?hm(st.last):"—")+'</b></div>'+(top?'<div>больше всего<b style="font-size:17px;color:'+PM[top].c+'">'+PM[top].name+'</b></div>':'')+(st.exTotal?'<div>практики отдельно<b>'+durShort(st.exTotal)+'</b></div>':'')+'</div>'+(ks.length?legendHtml(st.per,st.total):'')+'</div>';
+  $("todayHero").innerHTML='<div class="donut">'+donutSvg(ks.map(k=>({c:PM[k].c,v:st.per[k].ms})),st.total)+'<div class="c"><b>'+ks.length+'</b>'+(ks.length===1?"project":"projects")+' today</div></div>'
+    +'<div><div class="k"><div>active work<b class="a" id="heroTotal">'+dur(st.total)+'</b></div><div>online<b>'+(st.has?durShort(st.wall):"—")+'</b></div></div>'
+    +'<div class="k" style="margin-top:27px"><div>first start<b>'+(st.has?hm(st.first):"—")+'</b></div><div>last stop<b>'+(st.has?hm(st.last):"—")+'</b></div>'+(top?'<div>most time<b style="font-size:17px;color:'+PM[top].c+'">'+PM[top].name+'</b></div>':'')+(st.exTotal?'<div>practices, separate<b>'+durShort(st.exTotal)+'</b></div>':'')+'</div>'+(ks.length?legendHtml(st.per,st.total):'')+'</div>';
   const t=thoughtStats(d0,d0+DAY);$("nPos").textContent=t.pos;$("nNeg").textContent=t.neg;drawRing(t);drawWater(t.water);$("todayBal").innerHTML=balHtml(t);$("statsBal").innerHTML=balHtml(t);
   const items=[];for(const pid in st.pa)for(const it of st.pa[pid].items)items.push({pid,...it});
   items.sort((a,b)=>b.s-a.s);
-  $("todayLog").innerHTML=items.length?items.map(it=>'<div class="ent"><span class="t">'+hm(it.s)+' — '+(it.live?'<span class="live">идет</span>':hm(it.e))+'</span><span class="p" style="color:'+PM[it.pid].c+'">'+PM[it.pid].name+'</span><span class="d">'+durShort(it.e-it.s)+'</span><button data-edit="'+it.id+'">править</button></div>').join(""):'<p class="note">Пока ничего не запущено. Нажми «Старт» у проекта.</p>';
+  $("todayLog").innerHTML=items.length?items.map(it=>'<div class="ent"><span class="t">'+hm(it.s)+' — '+(it.live?'<span class="live">running</span>':hm(it.e))+'</span><span class="p" style="color:'+PM[it.pid].c+'">'+PM[it.pid].name+'</span><span class="d">'+durShort(it.e-it.s)+'</span><button data-edit="'+it.id+'">edit</button></div>').join(""):'<p class="note">Nothing running yet. Tap “Start” on a project.</p>';
   $("todayTl").innerHTML=st.hasAny?laneHtml(st.pa,d0):"";
   tick();
 }
@@ -435,53 +435,53 @@ function renderWeek(){
   const order=PROJECTS.filter(p=>tot[p.id]).sort((x,y)=>tot[y.id]-tot[x.id]);
   const tw=thoughtStats(ws,we);
   let h="";
-  if(!grand&&!exWeek&&!(tw.pos+tw.neg+tw.water)){$("weekBody").innerHTML='<p class="note" style="margin-top:31px">На этой неделе замеров пока нет.</p>';return}
+  if(!grand&&!exWeek&&!(tw.pos+tw.neg+tw.water)){$("weekBody").innerHTML='<p class="note" style="margin-top:31px">No data for this week yet.</p>';return}
   if(grand){
     const top=order[0],activeDays=stats.filter(s=>s.has).length;
-    h+='<div class="hero"><div class="donut">'+donutSvg(order.map(p=>({c:p.c,v:tot[p.id]})),grand)+'<div class="c"><b>'+durShort(grand).replace(" мин","м").replace(" ч ","ч ")+'</b>за неделю</div></div>'
-      +'<div><div class="k"><div>активная работа<b class="a">'+durShort(grand)+'</b></div><div>на связи<b>'+durShort(wall)+'</b></div></div>'
-      +'<div class="k" style="margin-top:27px"><div>рабочих дней<b>'+activeDays+'</b></div><div>больше всего<b style="font-size:17px;color:'+top.c+'">'+top.name+'</b></div>'+(exWeek?'<div>практики отдельно<b>'+durShort(exWeek)+'</b></div>':'')+'</div></div></div>';
+    h+='<div class="hero"><div class="donut">'+donutSvg(order.map(p=>({c:p.c,v:tot[p.id]})),grand)+'<div class="c"><b>'+durShort(grand).replace(" min","m").replace("h ","h ")+'</b>this week</div></div>'
+      +'<div><div class="k"><div>active work<b class="a">'+durShort(grand)+'</b></div><div>online<b>'+durShort(wall)+'</b></div></div>'
+      +'<div class="k" style="margin-top:27px"><div>active days<b>'+activeDays+'</b></div><div>most time<b style="font-size:17px;color:'+top.c+'">'+top.name+'</b></div>'+(exWeek?'<div>practices, separate<b>'+durShort(exWeek)+'</b></div>':'')+'</div></div></div>';
 
-    h+='<h2>Кто сколько занял</h2><div class="rep">';
+    h+='<h2>Who took how much</h2><div class="rep">';
     for(const p of order){const pc=tot[p.id]/grand*100;
       h+='<div><i class="dot" style="background:'+p.c+';margin-right:11px"></i><b>'+p.name+'</b></div><div>'+durShort(tot[p.id])+'</div><div class="pct">'+Math.round(pc)+'%</div><div class="b"><i style="width:'+pc+'%;background:'+p.c+'"></i></div>';}
     h+='</div>';
 
     const maxDay=Math.max(...stats.map(s=>s.total));
-    h+='<h2>Неделя по дням <span class="hint">высота — сколько часов, цвет — проект</span></h2><div class="cols">'
+    h+='<h2>Week by day <span class="hint">height — hours, color — project</span></h2><div class="cols">'
       +days.map((d,i)=>{const s=stats[i];if(!s.has)return '<div class="cl"><span class="v"></span></div>';
         const ks=Object.keys(s.per).sort((x,y)=>s.per[y].ms-s.per[x].ms);
-        return '<div class="cl"><span class="v">'+durShort(s.total).replace(" мин","м").replace(" ч ","ч ")+'</span><div class="stk" style="height:'+s.total/maxDay*127+'px">'+ks.map(k=>'<i style="height:'+s.per[k].ms/s.total*100+'%;background:'+PM[k].c+'" title="'+PM[k].name+'"></i>').join("")+'</div></div>'}).join("")
+        return '<div class="cl"><span class="v">'+durShort(s.total).replace(" min","m").replace("h ","h ")+'</span><div class="stk" style="height:'+s.total/maxDay*127+'px">'+ks.map(k=>'<i style="height:'+s.per[k].ms/s.total*100+'%;background:'+PM[k].c+'" title="'+PM[k].name+'"></i>').join("")+'</div></div>'}).join("")
       +'</div><div class="xl">'+days.map(d=>'<span>'+WD[new Date(d).getDay()]+' '+new Date(d).getDate()+'</span>').join("")+'</div>';
     h+='<div class="legend">'+order.map(p=>'<span><i class="dot" style="background:'+p.c+'"></i>'+p.name+'</span>').join("")+'</div>';
 
     const hm2=stats.map(s=>s.hours),mx=Math.max(...hm2.flat(),1);
     const lv=v=>{const r=v/36e5;return r<=0?"":r<.11?.21:r<.31?.37:r<.55?.55:r<.75?.75:.99};
-    h+='<h2>Когда ты работаешь <span class="hint">по часам суток</span></h2><div class="heat"><span></span>'+[...Array(24)].map((_,i)=>'<span class="hd">'+(i%6===0?i:"")+'</span>').join("");
+    h+='<h2>When you work <span class="hint">by hour of day</span></h2><div class="heat"><span></span>'+[...Array(24)].map((_,i)=>'<span class="hd">'+(i%6===0?i:"")+'</span>').join("");
     days.forEach((d,i)=>{h+='<span class="hl">'+WD[new Date(d).getDay()]+'</span>'+hm2[i].map(v=>{const o=lv(v);return '<span class="cell"'+(o?' style="background:var(--accent);opacity:'+o+'"':'')+'></span>'}).join("")});
     h+='</div>';
 
-    h+='<h2>Пропорция по дням <span class="hint">доля проектов внутри дня</span></h2>';
+    h+='<h2>Proportion by day <span class="hint">share of projects within the day</span></h2>';
     h+=days.map((d,i)=>{const s=stats[i];
-      if(!s.hasAny)return '<div class="day"><div class="dh"><b>'+dLabel(d)+'</b><span>— нет замеров</span></div></div>';
+      if(!s.hasAny)return '<div class="day"><div class="dh"><b>'+dLabel(d)+'</b><span>— no data</span></div></div>';
       const ks=Object.keys(s.per).sort((x,y)=>s.per[y].ms-s.per[x].ms),ka=Object.keys(s.pa).sort((x,y)=>s.pa[y].ms-s.pa[x].ms);
-      let x='<div class="day"><div class="dh"><b>'+dLabel(d)+'</b><span>'+(s.has?'активная работа '+durShort(s.total)+' · на связи '+durShort(s.wall)+' · '+hm(s.first)+' — '+hm(s.last):'только практики')+(s.exTotal?' · практики '+durShort(s.exTotal):'')+'</span></div>';
+      let x='<div class="day"><div class="dh"><b>'+dLabel(d)+'</b><span>'+(s.has?'active work '+durShort(s.total)+' · online '+durShort(s.wall)+' · '+hm(s.first)+' — '+hm(s.last):'practices only')+(s.exTotal?' · practices '+durShort(s.exTotal):'')+'</span></div>';
       if(s.has)x+='<div class="bar">'+ks.map(k=>'<i style="width:'+s.per[k].ms/s.total*100+'%;background:'+PM[k].c+'" title="'+PM[k].name+'"></i>').join("")+'</div>'+legendHtml(s.per,s.total);
       x+=laneHtml(s.pa,d);
-      x+=ka.map(k=>{const its=s.pa[k].items.slice().sort((p,q)=>p.s-q.s);return '<div class="psess"><b style="color:'+PM[k].c+'">'+PM[k].name+'</b>: старт '+hm(its[0].s)+', конец '+(its[its.length-1].live?'идет':hm(Math.max(...its.map(i=>i.e))))+' · '+its.map(it=>hm(it.s)+'–'+(it.live?'…':hm(it.e))+' <button class="lk" data-edit="'+it.id+'">править</button>').join(' · ')+'</div>'}).join("");
+      x+=ka.map(k=>{const its=s.pa[k].items.slice().sort((p,q)=>p.s-q.s);return '<div class="psess"><b style="color:'+PM[k].c+'">'+PM[k].name+'</b>: start '+hm(its[0].s)+', end '+(its[its.length-1].live?'running':hm(Math.max(...its.map(i=>i.e))))+' · '+its.map(it=>hm(it.s)+'–'+(it.live?'…':hm(it.e))+' <button class="lk" data-edit="'+it.id+'">edit</button>').join(' · ')+'</div>'}).join("");
       return x+'</div>';
     }).join("");
   }
   // мысли
   const tdays=days.map(d=>thoughtStats(d,d+DAY)),mt=Math.max(...tdays.map(x=>Math.max(x.pos,x.neg)),1);
-  h+='<h2>Мысли за неделю</h2>';
-  if(!(tw.pos+tw.neg))h+='<p class="note">Мыслей за неделю не отмечено.</p>';
+  h+='<h2>Thoughts this week</h2>';
+  if(!(tw.pos+tw.neg))h+='<p class="note">No thoughts logged this week.</p>';
   else{
-    h+='<div class="hero"><div class="donut">'+donutSvg([{c:"var(--pos)",v:tw.pos},{c:"var(--neg)",v:tw.neg}],tw.pos+tw.neg)+'<div class="c"><b>'+Math.round(tw.pos/(tw.pos+tw.neg)*100)+'%</b>позитивных</div></div><div class="k"><div>позитивных<b style="color:var(--pos)">'+tw.pos+'</b></div><div>негативных<b style="color:var(--neg)">'+tw.neg+'</b></div><div>всего<b>'+(tw.pos+tw.neg)+'</b></div></div></div>';
+    h+='<div class="hero"><div class="donut">'+donutSvg([{c:"var(--pos)",v:tw.pos},{c:"var(--neg)",v:tw.neg}],tw.pos+tw.neg)+'<div class="c"><b>'+Math.round(tw.pos/(tw.pos+tw.neg)*100)+'%</b>positive</div></div><div class="k"><div>positive<b style="color:var(--pos)">'+tw.pos+'</b></div><div>negative<b style="color:var(--neg)">'+tw.neg+'</b></div><div>total<b>'+(tw.pos+tw.neg)+'</b></div></div></div>';
     h+='<div class="cols" style="margin-top:31px">'+tdays.map(x=>'<div class="cl"><span class="v">'+(x.pos+x.neg?x.pos+" / "+x.neg:"")+'</span><div class="pair"><i style="height:'+x.pos/mt*117+'px;background:var(--pos)"></i><i style="height:'+x.neg/mt*117+'px;background:var(--neg)"></i></div></div>').join("")+'</div><div class="xl">'+days.map(d=>'<span>'+WD[new Date(d).getDay()]+' '+new Date(d).getDate()+'</span>').join("")+'</div>';
   }
   const wd=days.map(d=>thoughtStats(d,d+DAY).water),wt=wd.reduce((a,b)=>a+b,0),wm=Math.max(...wd,1);
-  if(wt){h+='<h2>Вода</h2><div class="hero"><div class="k"><div>всего за неделю<b style="color:var(--wc)">'+wt+'</b></div><div>в среднем в день<b>'+(wt/7).toFixed(1).replace(".",",")+'</b></div></div></div><div class="cols" style="margin-top:31px">'+wd.map(x=>'<div class="cl"><span class="v">'+(x||"")+'</span><div class="pair"><i style="height:'+x/wm*117+'px;background:var(--wc);width:48%;border-radius:5px 5px 0 0"></i></div></div>').join("")+'</div><div class="xl">'+days.map(d=>'<span>'+WD[new Date(d).getDay()]+' '+new Date(d).getDate()+'</span>').join("")+'</div>'}
+  if(wt){h+='<h2>Water</h2><div class="hero"><div class="k"><div>total this week<b style="color:var(--wc)">'+wt+'</b></div><div>daily average<b>'+(wt/7).toFixed(1)+'</b></div></div></div><div class="cols" style="margin-top:31px">'+wd.map(x=>'<div class="cl"><span class="v">'+(x||"")+'</span><div class="pair"><i style="height:'+x/wm*117+'px;background:var(--wc);width:48%;border-radius:5px 5px 0 0"></i></div></div>').join("")+'</div><div class="xl">'+days.map(d=>'<span>'+WD[new Date(d).getDay()]+' '+new Date(d).getDate()+'</span>').join("")+'</div>'}
   $("weekBody").innerHTML=h;
 }
 
@@ -505,7 +505,7 @@ $("dCancel").onclick=()=>$("dlg").close();
 $("dSave").onclick=async()=>{
   const v=sessions.get(editId);if(!v)return $("dlg").close();
   const s=new Date($("dS").value).getTime(),eV=$("dE").value,e=eV?new Date(eV).getTime():null;
-  if(isNaN(s)||(e!=null&&(isNaN(e)||e<=s))){$("dlgTitle").textContent="Проверь время: конец должен быть позже начала";return}
+  if(isNaN(s)||(e!=null&&(isNaN(e)||e<=s))){$("dlgTitle").textContent="Check the time: the end must be after the start";return}
   v.s=s;v.e=e;$("dlg").close();render();await saveS(editId);
 };
 $("dDel").onclick=async()=>{$("dlg").close();const id=editId;sessions.delete(id);render();await removeS(id)};
@@ -518,21 +518,21 @@ setInterval(()=>{if(!document.hidden&&view!=="week")renderToday()},6e4);
 /* ---------- резервная копия ---------- */
 $("bkOpen").onclick=()=>{$("bkText").value=JSON.stringify({v:1,sessions:[...sessions],thoughts:[...thoughts]});$("bkMsg").textContent="";$("dlgBk").showModal()};
 $("bkClose").onclick=()=>$("dlgBk").close();
-$("bkCopy").onclick=async()=>{const t=$("bkText");t.select();try{await navigator.clipboard.writeText(t.value);$("bkMsg").textContent="Скопировано"}catch(e){$("bkMsg").textContent="Выдели текст и скопируй вручную"}};
+$("bkCopy").onclick=async()=>{const t=$("bkText");t.select();try{await navigator.clipboard.writeText(t.value);$("bkMsg").textContent="Copied"}catch(e){$("bkMsg").textContent="Select the text and copy it manually"}};
 function importBackup(text){
   const d=JSON.parse(text);let n=0;
   (d.sessions||[]).forEach(([id,v])=>{if(!sessions.has(id)&&v&&PM[v.p]&&typeof v.s==="number"){sessions.set(id,{p:v.p,s:v.s,e:v.e==null?null:v.e});n++}});
   (d.thoughts||[]).forEach(([id,v])=>{if(!thoughts.has(id)&&v&&(v.k==="pos"||v.k==="neg"||v.k==="water")&&typeof v.t==="number"){thoughts.set(id,{k:v.k,t:v.t});n++}});
   persistLocal();render();return n}
 $("bkLoad").onclick=()=>{
-  try{$("bkMsg").textContent="Добавлено записей: "+importBackup($("bkText").value)}
-  catch(e){$("bkMsg").textContent="Не получилось прочитать текст. Проверь, что скопировано целиком"}
+  try{$("bkMsg").textContent="Entries added: "+importBackup($("bkText").value)}
+  catch(e){$("bkMsg").textContent="Could not read the text. Make sure it was copied in full"}
 };
-// ссылка вида #import=<base64url> добавляет копию данных и убирает себя из адреса
+// a #import=<base64url> link adds a data backup and removes itself from the address
 (function(){const m=location.hash.match(/^#import=(.+)$/);if(!m)return;
   try{const b=m[1].replace(/-/g,"+").replace(/_/g,"/"),t=new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0)));
-    const n=importBackup(t);history.replaceState(null,"",location.pathname+location.search);setStatus("Добавлено записей: "+n)}
-  catch(e){setStatus("Не получилось загрузить данные из ссылки")}})();
+    const n=importBackup(t);history.replaceState(null,"",location.pathname+location.search);setStatus("Entries added: "+n)}
+  catch(e){setStatus("Could not load the data from the link")}})();
 
 /* ---------- приложение ---------- */
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
