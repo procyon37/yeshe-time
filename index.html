@@ -44,14 +44,14 @@ h1 span{color:var(--accent)}
 h2{display:flex;align-items:baseline;gap:15px;flex-wrap:wrap;font-size:clamp(23px,4vw,31px);font-weight:bold;letter-spacing:-.01em;margin:73px 0 25px;line-height:1.2}
 h2 .hint{font-weight:normal;color:var(--muted);font-size:13px;letter-spacing:0}
 .hero{display:grid;grid-template-columns:211px 1fr;gap:45px;align-items:center;margin-top:0;padding:37px;background:var(--card);border:1px solid var(--line);border-radius:23px;backdrop-filter:blur(7px)}
-.hero .k{display:flex;gap:31px 51px;flex-wrap:wrap}
-.hero .k div{font-size:13px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase}
-.hero .k b{display:block;font-size:35px;font-weight:800;color:var(--text);text-transform:none;letter-spacing:0;line-height:1.3;margin-top:3px;font-variant-numeric:tabular-nums}
+.hero .k{display:flex;gap:22px 38px;flex-wrap:wrap}
+.hero .k div{font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.hero .k b{display:block;font-size:24px;font-weight:700;color:var(--text);text-transform:none;letter-spacing:0;line-height:1.3;margin-top:3px;font-variant-numeric:tabular-nums}
 .hero .k b.a{color:var(--accent)}
 .donut{position:relative;width:211px;height:211px;filter:drop-shadow(0 0 19px rgba(150,252,252,.19))}
 .donut svg{width:100%;height:100%;transform:rotate(-90deg)}
-.donut .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;padding:0 49px}
-.donut .c b{font-size:23px;font-weight:800;color:var(--text);text-transform:none;letter-spacing:0}
+.donut .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;padding:0 49px}
+.donut .c b{font-size:18px;font-weight:700;color:var(--text);text-transform:none;letter-spacing:0}
 .list{display:flex;flex-direction:column;gap:13px}
 .row{position:relative;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:0 21px;padding:21px 23px;background:var(--card);border:1px solid var(--line);border-radius:23px;backdrop-filter:blur(7px);transition:border-color .2s,background .2s}
 .row::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);position:absolute;left:-1px;top:-1px;display:none}
@@ -121,7 +121,7 @@ details.more .log{padding:0 20px 14px}
 .plus span{color:var(--bg)}
 .plus:hover{transform:translateY(-2px);box-shadow:0 0 0 7px color-mix(in srgb,currentColor 15%,transparent)}
 .plus:active{transform:scale(.95)}
-.undo{height:45px;width:45px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:17px;color:var(--muted)}
+.undo{height:45px;width:45px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--muted)}
 .undo:hover{border-color:var(--accent);color:var(--accent)}
 .th.pos{color:var(--pos)}.th.neg{color:var(--neg)}
 .bal{margin-top:21px}
@@ -156,7 +156,7 @@ details.more .log{padding:0 20px 14px}
 .heat .hl{text-transform:uppercase;letter-spacing:.1em}
 .heat .cell{height:21px;border-radius:5px;background:var(--surface)}
 .axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:3px}
-.legend{display:flex;flex-wrap:wrap;gap:9px 21px;margin-top:15px;font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:7px 17px;margin-top:15px;font-size:12px;color:var(--muted)}
 .legend span{display:inline-flex;gap:9px;align-items:center}
 .tl{margin-top:20px;position:relative}
 .tl .grid{position:absolute;left:0;right:0;top:0;bottom:22px;pointer-events:none}
@@ -193,7 +193,8 @@ dialog .acts{display:flex;gap:9px;margin-top:27px;flex-wrap:wrap}
 .dedic{margin-top:101px;text-align:center;color:var(--muted);font-style:italic;font-size:15px}
 .dedic svg{display:block;margin:0 auto 13px}
 @media(max-width:731px){
-  .hero{grid-template-columns:1fr;justify-items:center;gap:27px;padding:27px 19px}
+  .hero{grid-template-columns:1fr;justify-items:center;gap:21px;padding:23px 19px}
+  .donut{width:170px;height:170px}.donut .c{padding:0 38px}
   .hero .k{justify-content:center;text-align:center}
   .row{gap:0 11px;padding:17px}
   .name{font-size:16px;gap:11px}
@@ -449,7 +450,7 @@ function renderToday(){
   const top=ks[0];
   $("todayHero").innerHTML='<div class="donut">'+donutSvg(ks.map(k=>({c:PM[k].c,v:st.per[k].ms})),st.total)+'<div class="c"><b>'+ks.length+'</b>'+(ks.length===1?"project":"projects")+' today</div></div>'
     +'<div><div class="k"><div>active work<b class="a" id="heroTotal">'+dur(st.total)+'</b></div><div>online<b>'+(st.has?durShort(st.wall):"—")+'</b></div></div>'
-    +'<div class="k" style="margin-top:27px"><div>first start<b>'+(st.has?hm(st.first):"—")+'</b></div><div>last stop<b>'+(st.has?hm(st.last):"—")+'</b></div>'+(top?'<div>most time<b style="font-size:17px;color:'+PM[top].c+'">'+PM[top].name+'</b></div>':'')+(st.exTotal?'<div>practices, separate<b>'+durShort(st.exTotal)+'</b></div>':'')+'</div>'+(ks.length?legendHtml(st.per,st.total):'')+'</div>';
+    +'<div class="k" style="margin-top:19px"><div>first start<b>'+(st.has?hm(st.first):"—")+'</b></div><div>last stop<b>'+(st.has?hm(st.last):"—")+'</b></div>'+(top?'<div>most time<b style="font-size:14px;color:'+PM[top].c+'">'+PM[top].name+'</b></div>':'')+(st.exTotal?'<div>practices, separate<b>'+durShort(st.exTotal)+'</b></div>':'')+'</div>'+(ks.length?legendHtml(st.per,st.total):'')+'</div>';
   const t=thoughtStats(d0,d0+DAY);$("nPos").textContent=t.pos;$("nNeg").textContent=t.neg;drawRing(t);drawWater(t.water);drawHabits(t.hab);$("todayBal").innerHTML=balHtml(t);$("statsBal").innerHTML=balHtml(t);
   const items=[];for(const pid in st.pa)for(const it of st.pa[pid].items)items.push({pid,...it});
   items.sort((a,b)=>b.s-a.s);
@@ -474,7 +475,7 @@ function renderWeek(){
     const top=order[0],activeDays=stats.filter(s=>s.has).length;
     h+='<div class="hero"><div class="donut">'+donutSvg(order.map(p=>({c:p.c,v:tot[p.id]})),grand)+'<div class="c"><b>'+durShort(grand).replace(" min","m").replace("h ","h ")+'</b>this week</div></div>'
       +'<div><div class="k"><div>active work<b class="a">'+durShort(grand)+'</b></div><div>online<b>'+durShort(wall)+'</b></div></div>'
-      +'<div class="k" style="margin-top:27px"><div>active days<b>'+activeDays+'</b></div><div>most time<b style="font-size:17px;color:'+top.c+'">'+top.name+'</b></div>'+(exWeek?'<div>practices, separate<b>'+durShort(exWeek)+'</b></div>':'')+'</div></div></div>';
+      +'<div class="k" style="margin-top:19px"><div>active days<b>'+activeDays+'</b></div><div>most time<b style="font-size:14px;color:'+top.c+'">'+top.name+'</b></div>'+(exWeek?'<div>practices, separate<b>'+durShort(exWeek)+'</b></div>':'')+'</div></div></div>';
 
     h+='<h2>Who took how much</h2><div class="rep">';
     for(const p of order){const pc=tot[p.id]/grand*100;
