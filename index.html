@@ -151,7 +151,7 @@ details.more .log{padding:0 20px 14px}
 .cols .pair i{display:block;width:48%;border-radius:5px 5px 0 0}
 .xl{display:flex;gap:11px;margin-top:11px}
 .xl span{flex:1;text-align:center;font-size:11px;color:var(--muted)}
-.heat{display:grid;grid-template-columns:35px repeat(24,1fr);gap:3px;align-items:center}
+.heat{display:grid;grid-template-columns:35px repeat(15,1fr);gap:3px;align-items:center}
 .heat .hd,.heat .hl{font-size:11px;color:var(--muted)}
 .heat .hl{text-transform:uppercase;letter-spacing:.1em}
 .heat .cell{height:21px;border-radius:5px;background:var(--surface)}
@@ -202,7 +202,7 @@ dialog .acts{display:flex;gap:9px;margin-top:27px;flex-wrap:wrap}
   .go{min-width:0;height:39px;padding:0 19px;font-size:13px}
   .mini{margin:13px 0 0}
   .th .n{font-size:55px}
-  .heat{grid-template-columns:23px repeat(24,1fr);gap:1px}
+  .heat{grid-template-columns:36px repeat(15,1fr);gap:2px}.heat .hl{font-size:10px}
   .tab{padding:0 15px}
   nav b{display:none}
 }
@@ -490,10 +490,10 @@ function renderWeek(){
       +'</div><div class="xl">'+days.map(d=>'<span>'+WD[new Date(d).getDay()]+' '+new Date(d).getDate()+'</span>').join("")+'</div>';
     h+='<div class="legend">'+order.map(p=>'<span><i class="dot" style="background:'+p.c+'"></i>'+p.name+'</span>').join("")+'</div>';
 
-    const hm2=stats.map(s=>s.hours),mx=Math.max(...hm2.flat(),1);
+    const HEAT_H=[10,11,12,13,14,15,16,17,18,19,20,21,22,23,0],hm2=stats.map(s=>s.hours),mx=Math.max(...hm2.flat(),1);
     const lv=v=>{const r=v/36e5;return r<=0?"":r<.11?.21:r<.31?.37:r<.55?.55:r<.75?.75:.99};
-    h+='<h2>When you work <span class="hint">by hour of day</span></h2><div class="heat"><span></span>'+[...Array(24)].map((_,i)=>'<span class="hd">'+(i%6===0?i:"")+'</span>').join("");
-    days.forEach((d,i)=>{h+='<span class="hl">'+WD[new Date(d).getDay()]+'</span>'+hm2[i].map(v=>{const o=lv(v);return '<span class="cell"'+(o?' style="background:var(--accent);opacity:'+o+'"':'')+'></span>'}).join("")});
+    h+='<h2>When you work <span class="hint">by hour of day</span></h2><div class="heat"><span></span>'+HEAT_H.map((x,i)=>'<span class="hd">'+(i%3===0||i===14?p2(x):"")+'</span>').join("");
+    days.forEach((d,i)=>{h+='<span class="hl">'+WD[new Date(d).getDay()]+'</span>'+HEAT_H.map(x=>hm2[i][x]).map(v=>{const o=lv(v);return '<span class="cell"'+(o?' style="background:var(--accent);opacity:'+o+'"':'')+'></span>'}).join("")});
     h+='</div>';
 
     h+='<h2>Proportion by day <span class="hint">share of projects within the day</span></h2>';
