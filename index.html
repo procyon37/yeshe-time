@@ -511,7 +511,6 @@ function renderWeek(){
       let x='<div class="day"><div class="dh"><b>'+dLabel(d)+'</b><span>'+(s.has?'active work '+durShort(s.total)+' · online '+durShort(s.wall)+' · '+hm(s.first)+' — '+hm(s.last):'practices only')+(s.exTotal?' · practices '+durShort(s.exTotal):'')+'</span></div>';
       if(s.has)x+='<div class="bar">'+ks.map(k=>'<i style="width:'+s.per[k].ms/s.total*100+'%;background:'+PM[k].c+'" title="'+PM[k].name+'"></i>').join("")+'</div>'+legendHtml(s.per,s.total);
       x+=laneHtml(s.pa,d);
-      x+=ka.map(k=>{const its=s.pa[k].items.slice().sort((p,q)=>p.s-q.s);return '<div class="psess"><b style="color:'+PM[k].c+'">'+PM[k].name+'</b>: start '+hm(its[0].s)+', end '+(its[its.length-1].live?'running':hm(Math.max(...its.map(i=>i.e))))+' · '+its.map(it=>hm(it.s)+'–'+(it.live?'…':hm(it.e))+' <button class="lk" data-edit="'+it.id+'">edit</button>').join(' · ')+'</div>'}).join("");
       return x+'</div>';
     }).join("");
   }
