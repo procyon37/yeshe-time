@@ -45,7 +45,7 @@ h2{display:flex;align-items:baseline;gap:15px;flex-wrap:wrap;font-size:23px;font
 h2 .hint{font-weight:normal;color:var(--muted);font-size:13px;letter-spacing:0}
 .hero{display:grid;grid-template-columns:211px 1fr;gap:45px;align-items:center;margin-top:0;padding:37px;background:var(--card);border:1px solid var(--line);border-radius:23px;backdrop-filter:blur(7px)}
 .hero .k{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;align-items:start}
-.hero .k div{font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.hero .k div{white-space:nowrap;font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
 .hero .k b{display:flex;align-items:center;min-height:32px;font-size:17px;font-weight:700;color:var(--text);text-transform:none;letter-spacing:0;line-height:1.3;margin-top:3px;font-variant-numeric:tabular-nums}
 .hero .k b.a{color:var(--accent)}
 .donut{position:relative;width:211px;height:211px;filter:drop-shadow(0 0 19px rgba(150,252,252,.19))}
@@ -481,7 +481,7 @@ function renderWeek(){
     const top=order[0],activeDays=stats.filter(s=>s.has).length;
     h+='<div class="hero"><div class="donut">'+donutSvg(order.map(p=>({c:p.c,v:tot[p.id]})),grand)+'<div class="c"><b>'+durShort(grand).replace(" min","m").replace("h ","h ")+'</b>this week</div></div>'
       +'<div><div class="k"><div>avg active / day<b class="a">'+durShort(grand/Math.max(activeDays,1))+'</b></div><div>total active<b>'+durShort(grand)+'</b></div><div>avg online / day<b class="a">'+durShort(wall/Math.max(activeDays,1))+'</b></div><div>total online<b>'+durShort(wall)+'</b></div></div>'
-      +'<div class="k" style="margin-top:19px"><div>active days<b>'+activeDays+'</b></div><div>most time<b style="font-size:13px;color:'+top.c+'">'+top.name+'</b></div>'+(exWeek?'<div>avg practices/day<b>'+durShort(exWeek/Math.max(stats.filter(s=>s.exTotal>0).length,1))+'</b></div><div>total practices<b>'+durShort(exWeek)+'</b></div>':'')+'</div></div></div>';
+      +'<div class="k" style="margin-top:19px"><div>active days<b>'+activeDays+'</b></div><div>most time<b style="font-size:13px;color:'+top.c+'">'+top.name+'</b></div>'+(exWeek?'<div>avg practice/day<b>'+durShort(exWeek/Math.max(stats.filter(s=>s.exTotal>0).length,1))+'</b></div><div>total practices<b>'+durShort(exWeek)+'</b></div>':'')+'</div></div></div>';
 
     h+='<h2>Who took how much</h2><div class="rep">';
     for(const p of order){const pc=tot[p.id]/grand*100;
