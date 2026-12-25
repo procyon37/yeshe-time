@@ -73,8 +73,8 @@ details.more{margin-top:0;text-align:center}
 details.more summary{display:none!important;list-style:none;cursor:pointer;display:inline-block;padding:6px 10px;font-size:13px;color:var(--muted);text-decoration:underline;-webkit-tap-highlight-color:transparent}
 details.more summary::-webkit-details-marker{display:none}
 details.more .log{text-align:left;margin-top:14px}
-.moon{display:flex;align-items:center;gap:16px;margin:22px 0 0;padding:0 12px}
-#today>h2:first-child{margin-top:30px}
+.moon{display:flex;align-items:center;gap:16px;margin:22px 0 22px;padding:0 12px}
+#today>h2:first-child{margin-top:8px}
 .moon svg{width:48px;height:48px;flex:none;filter:drop-shadow(0 0 7px rgba(244,248,251,.25))}
 .moon .mt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .moon .mt b{color:var(--text);font-weight:600}
@@ -461,6 +461,7 @@ function renderToday(){
   $("todayLog").innerHTML=items.length?items.map(it=>'<div class="ent"><span class="t">'+hm(it.s)+' — '+(it.live?'<span class="live">running</span>':hm(it.e))+'</span><span class="p" style="color:'+PM[it.pid].c+'">'+PM[it.pid].name+'</span><span class="d">'+durShort(it.e-it.s)+'</span><button data-edit="'+it.id+'">edit</button></div>').join(""):'<p class="note">Nothing running yet. Tap “Start” on a project.</p>';
   $("todayTl").innerHTML=st.hasAny?laneHtml(st.pa,d0):"";
   const d7=[...Array(7)].map((_,i)=>addDays(d0,i-6)),s7=d7.map(d=>dayStats(d,now)),mx7=Math.max(...s7.map(x=>x.total),1),o7={};s7.forEach(x=>{for(const k in x.per)o7[k]=(o7[k]||0)+x.per[k].ms});
+  {const ad=s7.filter(x=>x.has),c=document.querySelector("#todayHero .c");if(c)c.innerHTML="<b>"+(ad.length?durShort(ad.reduce((t,x)=>t+x.total,0)/ad.length).replace(" min","m"):"—")+"</b>avg per day";}
   $("statsWeek").innerHTML='<div class="cols">'+d7.map((d,i)=>{const s=s7[i];if(!s.has)return '<div class="cl"><span class="v"></span></div>';const ks=Object.keys(s.per).sort((x,y)=>s.per[y].ms-s.per[x].ms);
     return '<div class="cl"><span class="v">'+durShort(s.total).replace(" min","m")+'</span><div class="stk" style="height:'+s.total/mx7*127+'px">'+ks.map(k=>'<i style="height:'+s.per[k].ms/s.total*100+'%;background:'+PM[k].c+'" title="'+PM[k].name+'"></i>').join("")+'</div></div>'}).join("")
     +'</div><div class="xl">'+d7.map(d=>'<span>'+WD[new Date(d).getDay()]+' '+new Date(d).getDate()+'</span>').join("")+'</div><div class="legend">'+Object.keys(o7).sort((a,b)=>o7[b]-o7[a]).map(k=>'<span><i class="dot" style="background:'+PM[k].c+'"></i>'+PM[k].name+'</span>').join("")+'</div>';
