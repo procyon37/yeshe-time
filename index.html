@@ -68,6 +68,17 @@ h2 .hint{font-weight:normal;color:var(--muted);font-size:13px;letter-spacing:0}
 .mini{height:5px;background:var(--surface);grid-column:1/-1;margin:15px 0 0;border-radius:999px;overflow:hidden}
 .mini i{display:block;height:100%;background:var(--c);border-radius:999px;transition:width .5s}
 .thoughts{display:block}
+details.more{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:23px;backdrop-filter:blur(7px)}
+details.more summary{list-style:none;cursor:pointer;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);-webkit-tap-highlight-color:transparent}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";font-size:19px;letter-spacing:0;color:var(--accent)}
+details.more[open] summary::after{content:"\2212"}
+details.more .log{padding:0 20px 14px}
+.moon{display:flex;align-items:center;gap:16px;margin:26px 0 4px;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:23px;backdrop-filter:blur(7px)}
+.moon svg{width:48px;height:48px;flex:none;filter:drop-shadow(0 0 7px rgba(244,248,251,.25))}
+.moon .mt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.moon .mt b{color:var(--text);font-weight:600}
+.moon p{margin-top:5px;font-size:13px;line-height:1.5;color:var(--text)}
 .habits{display:flex;flex-direction:column;gap:11px;margin-top:8px}
 .hb{display:flex;align-items:center;gap:15px;width:100%;padding:15px 21px;background:var(--card);border:1px solid var(--line);border-radius:23px;color:var(--text);font:500 15px Montserrat,sans-serif;text-align:left;cursor:pointer;backdrop-filter:blur(7px);-webkit-tap-highlight-color:transparent;transition:border-color .25s,background .25s}
 .hb i{width:26px;height:26px;flex:none;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;transition:all .25s}
@@ -208,6 +219,7 @@ dialog .acts{display:flex;gap:9px;margin-top:27px;flex-wrap:wrap}
   </div>
 </div></nav>
 <div class="wrap">
+  <div class="moon" id="moonCard"></div>
   <section id="today">
     <h2>Main projects</h2>
     <div class="list" id="mainList"></div>
@@ -235,8 +247,9 @@ dialog .acts{display:flex;gap:9px;margin-top:27px;flex-wrap:wrap}
     <h2>Daily habits</h2>
     <div class="habits" id="habits"></div>
 
-    <h2>Today <span class="hint">sessions: start — end</span></h2>
-    <div class="log" id="todayLog"></div>
+    <details class="more" id="moreToday" style="margin-top:56px"><summary>Details · sessions start — end</summary>
+      <div class="log" id="todayLog"></div></details>
+
   </section>
 
   <section id="stats" hidden>
@@ -301,16 +314,16 @@ dialog .acts{display:flex;gap:9px;margin-top:27px;flex-wrap:wrap}
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){draw(0)}else{(function f(t){draw(t);requestAnimationFrame(f)})(0)}
 })();
 const PROJECTS=[
-  {id:"vlog",name:"Влог «Врата перехода»",main:1,c:"#96FCFC"},
-  {id:"sakral",name:"Сакрал",main:1,c:"#F4F8FB"},
-  {id:"portal",name:"Портал Ye Shi",main:1,c:"#7F9BE0"},
-  {id:"perehody",name:"Переходы",main:1,c:"#B79AE0"},
+  {id:"vlog",name:"Vlog “Gates of Transition”",main:1,c:"#96FCFC"},
+  {id:"sakral",name:"Sacral",main:1,c:"#F4F8FB"},
+  {id:"portal",name:"Ye Shi Portal",main:1,c:"#7F9BE0"},
+  {id:"perehody",name:"Transitions",main:1,c:"#B79AE0"},
   {id:"tcm",name:"TCM",main:1,c:"#5BC0EB"},
-  {id:"body",name:"Телесные практики",c:"#8FD3A8",ex:1},
-  {id:"prac2",name:"Практики",c:"#4FD1C5",ex:1},
-  {id:"practice",name:"Знания",c:"#A9B7C6",ex:1},
-  {id:"creative",name:"Творчество и креатив",c:"#D6C4FF"},
-  {id:"vibe",name:"Вайбкодинг для себя",c:"#8EC5FF",ex:1}
+  {id:"body",name:"Body practices",c:"#8FD3A8",ex:1},
+  {id:"prac2",name:"Practices",c:"#4FD1C5",ex:1},
+  {id:"practice",name:"Knowledge",c:"#A9B7C6",ex:1},
+  {id:"creative",name:"Creativity",c:"#D6C4FF"},
+  {id:"vibe",name:"Vibe coding for myself",c:"#8EC5FF",ex:1}
 ];
 const PM=Object.fromEntries(PROJECTS.map(p=>[p.id,p]));
 const $=id=>document.getElementById(id);
@@ -509,7 +522,23 @@ function renderWeek(){
   $("weekBody").innerHTML=h;
 }
 
-function render(){renderToday();if(view==="week")renderWeek()}
+function render(){drawMoon();renderToday();if(view==="week")renderWeek()}
+
+/* ---------- луна и западная астрология ---------- */
+const SIGNS=[["Aries","bold and quick to act"],["Taurus","grounded, sensual and steady"],["Gemini","curious and mentally quick"],["Cancer","tender and home-loving"],["Leo","warm, expressive and creative"],["Virgo","practical and detail-minded"],["Libra","harmonious and social"],["Scorpio","intense and emotionally deep"],["Sagittarius","adventurous and optimistic"],["Capricorn","disciplined and focused"],["Aquarius","independent and inventive"],["Pisces","dreamy, intuitive and compassionate"]];
+const PHADV=["a time to set intentions","a time to take the first steps","a time to push through challenges","a time to refine and build","a time to celebrate and see clearly","a time to share and give thanks","a time to release what is done","a time to rest and surrender"];
+function skyNow(t){ // approximate (Meeus, low precision): moon phase and tropical sign
+  const rad=Math.PI/180,n=x=>((x%360)+360)%360,T=(t/864e5+2440587.5-2451545)/36525,s=x=>Math.sin(x*rad);
+  const L0=280.46646+36000.76983*T,M=357.52911+35999.05029*T,sun=n(L0+(1.914602-.004817*T)*s(M)+.019993*s(2*M)+.000289*s(3*M));
+  const Lm=218.3164477+481267.88123421*T,D=297.8501921+445267.1114034*T,Mm=134.9633964+477198.8675055*T,F=93.272095+483202.0175233*T;
+  const moon=n(Lm+6.289*s(Mm)+1.274*s(2*D-Mm)+.658*s(2*D)+.214*s(2*Mm)-.186*s(M)-.114*s(2*F)+.059*s(2*D-2*Mm)+.057*s(2*D-M-Mm)+.053*s(2*D+Mm)+.046*s(2*D-M)-.041*s(M-Mm)-.035*s(D)-.031*s(M+Mm));
+  const el=n(moon-sun);
+  return {el,lit:(1-Math.cos(el*rad))/2,sign:Math.floor(moon/30)}}
+function phaseName(el){const p=["New Moon","Waxing Crescent","First Quarter","Waxing Gibbous","Full Moon","Waning Gibbous","Last Quarter","Waning Crescent"];return p[Math.floor(((el+22.5)%360)/45)]}
+function moonSvg(el){const r=22,c=24,k=Math.abs(Math.cos(el*Math.PI/180))*r,wax=el<180,gib=Math.cos(el*Math.PI/180)<0,so=wax?1:0,st=gib?so:1-so;
+  return '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#0c1424" stroke="rgba(244,248,251,.35)" stroke-width="1"/><path d="M'+c+' '+(c-r)+'A'+r+' '+r+' 0 0 '+so+' '+c+' '+(c+r)+'A'+k.toFixed(2)+' '+r+' 0 0 '+st+' '+c+' '+(c-r)+'Z" fill="#F4F8FB"/></svg>'}
+function drawMoon(){const sk=skyNow(Date.now()),sg=SIGNS[sk.sign%12];
+  $("moonCard").innerHTML=moonSvg(sk.el)+'<div><div class="mt"><b>'+phaseName(sk.el)+'</b> · '+Math.round(sk.lit*100)+'% lit</div><p>Moon in '+sg[0]+' — '+sg[1]+'; '+PHADV[Math.floor(((sk.el+22.5)%360)/45)]+'.</p></div>'}
 
 /* ---------- события ---------- */
 document.addEventListener("click",e=>{
