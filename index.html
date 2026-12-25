@@ -23,7 +23,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:"Montserrat","Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--bg);min-height:100vh;font-size:16px;line-height:1.6;overflow-x:hidden}
+body{font-family:"Montserrat","Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--bg);min-height:100vh;font-size:13px;line-height:1.6;overflow-x:hidden}
 canvas#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .bk{display:flex;gap:19px;justify-content:center;margin-top:37px}
@@ -41,12 +41,12 @@ nav b{font-weight:bold;letter-spacing:.15em;font-size:13px;text-transform:upperc
 .eyebrow{font-size:13px;color:var(--accent);letter-spacing:.23em;text-transform:uppercase;font-weight:500}
 h1{font-weight:800;font-size:clamp(37px,8vw,73px);line-height:1.1;margin-top:13px;letter-spacing:.01em}
 h1 span{color:var(--accent)}
-h2{display:flex;align-items:baseline;gap:15px;flex-wrap:wrap;font-size:clamp(23px,4vw,31px);font-weight:bold;letter-spacing:-.01em;margin:73px 0 25px;line-height:1.2}
+h2{display:flex;align-items:baseline;gap:15px;flex-wrap:wrap;font-size:23px;font-weight:bold;letter-spacing:-.01em;margin:73px 0 25px;line-height:1.2}
 h2 .hint{font-weight:normal;color:var(--muted);font-size:13px;letter-spacing:0}
 .hero{display:grid;grid-template-columns:211px 1fr;gap:45px;align-items:center;margin-top:0;padding:37px;background:var(--card);border:1px solid var(--line);border-radius:23px;backdrop-filter:blur(7px)}
-.hero .k{display:flex;gap:22px 38px;flex-wrap:wrap}
+.hero .k{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;align-items:start}
 .hero .k div{font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
-.hero .k b{display:block;font-size:24px;font-weight:700;color:var(--text);text-transform:none;letter-spacing:0;line-height:1.3;margin-top:3px;font-variant-numeric:tabular-nums}
+.hero .k b{display:flex;align-items:center;min-height:32px;font-size:17px;font-weight:700;color:var(--text);text-transform:none;letter-spacing:0;line-height:1.3;margin-top:3px;font-variant-numeric:tabular-nums}
 .hero .k b.a{color:var(--accent)}
 .donut{position:relative;width:211px;height:211px;filter:drop-shadow(0 0 19px rgba(150,252,252,.19))}
 .donut svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -55,10 +55,10 @@ h2 .hint{font-weight:normal;color:var(--muted);font-size:13px;letter-spacing:0}
 .list{display:flex;flex-direction:column;gap:13px}
 .row{position:relative;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:0 21px;padding:21px 23px;background:var(--card);border:1px solid var(--line);border-radius:23px;backdrop-filter:blur(7px);transition:border-color .2s,background .2s}
 .row::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);position:absolute;left:-1px;top:-1px;display:none}
-.name{font-weight:bold;font-size:19px;min-width:0;display:flex;align-items:center;gap:13px}
+.name{font-weight:bold;font-size:13px;min-width:0;display:flex;align-items:center;gap:13px}
 .name i{width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
-.time{grid-column:2;font-size:19px;font-weight:normal;font-variant-numeric:tabular-nums;min-width:151px;text-align:right}
-.go{grid-column:3;min-width:121px;height:45px;padding:0 29px;border-radius:999px;border:none;background:var(--accent);color:var(--accent-text);font-weight:bold;font-size:15px;box-shadow:0 10px 39px -9px rgba(150,252,252,.45);transition:transform .2s,box-shadow .2s}
+.time{grid-column:2;font-size:13px;font-weight:normal;font-variant-numeric:tabular-nums;min-width:151px;text-align:right}
+.go{grid-column:3;min-width:121px;height:45px;padding:0 29px;border-radius:999px;border:none;background:var(--accent);color:var(--accent-text);font-weight:bold;font-size:11px;box-shadow:0 10px 39px -9px rgba(150,252,252,.45);transition:transform .2s,box-shadow .2s}
 .go:hover{transform:translateY(-2px);box-shadow:0 0 0 7px rgba(150,252,252,.13),0 15px 49px -9px rgba(150,252,252,.59)}
 .row.on{border-color:var(--accent);background:rgba(150,252,252,.07);box-shadow:0 0 31px -11px var(--accent)}
 .row.on .go{background:transparent;color:var(--text);border:1px solid var(--text);box-shadow:none}
@@ -68,50 +68,48 @@ h2 .hint{font-weight:normal;color:var(--muted);font-size:13px;letter-spacing:0}
 .mini{height:5px;background:var(--surface);grid-column:1/-1;margin:15px 0 0;border-radius:999px;overflow:hidden}
 .mini i{display:block;height:100%;background:var(--c);border-radius:999px;transition:width .5s}
 .thoughts{display:block}
-details.more{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:23px;backdrop-filter:blur(7px)}
-details.more summary{list-style:none;cursor:pointer;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);-webkit-tap-highlight-color:transparent}
+details.more{margin-top:40px;text-align:center}
+details.more summary{list-style:none;cursor:pointer;display:inline-block;padding:6px 10px;font-size:13px;color:var(--muted);text-decoration:underline;-webkit-tap-highlight-color:transparent}
 details.more summary::-webkit-details-marker{display:none}
-details.more summary::after{content:"+";font-size:19px;letter-spacing:0;color:var(--accent)}
-details.more[open] summary::after{content:"\2212"}
-details.more .log{padding:0 20px 14px}
+details.more .log{text-align:left;margin-top:14px}
 .moon{display:flex;align-items:center;gap:16px;margin:26px 0 4px;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:23px;backdrop-filter:blur(7px)}
 .moon svg{width:48px;height:48px;flex:none;filter:drop-shadow(0 0 7px rgba(244,248,251,.25))}
 .moon .mt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .moon .mt b{color:var(--text);font-weight:600}
 .moon p{margin-top:5px;font-size:13px;line-height:1.5;color:var(--text)}
-.habits{display:flex;flex-direction:column;gap:11px;margin-top:8px}
-.hb{display:flex;align-items:center;gap:15px;width:100%;padding:15px 21px;background:var(--card);border:1px solid var(--line);border-radius:23px;color:var(--text);font:500 15px Montserrat,sans-serif;text-align:left;cursor:pointer;backdrop-filter:blur(7px);-webkit-tap-highlight-color:transparent;transition:border-color .25s,background .25s}
-.hb i{width:26px;height:26px;flex:none;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;transition:all .25s}
-.hb i svg{width:14px;height:14px;fill:none;stroke:var(--accent-text);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.5);transition:all .25s}
-.hb.on{border-color:var(--accent)}
+.habits{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:4px}
+.hb{display:inline-flex;align-items:center;gap:10px;width:auto;height:40px;padding:0 18px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:999px;color:var(--text);font:500 13px Montserrat,sans-serif;text-align:left;cursor:pointer;backdrop-filter:blur(7px);-webkit-tap-highlight-color:transparent;transition:border-color .25s,background .25s}
+.hb i{width:18px;height:18px;flex:none;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;transition:all .25s}
+.hb i svg{width:11px;height:11px;fill:none;stroke:var(--accent-text);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.5);transition:all .25s}
+.hb.on{border-color:var(--accent);background:rgba(150,252,252,.12)}
 .hb.on i{background:var(--accent);border-color:var(--accent)}
 .hb.on i svg{opacity:1;transform:none}
-.hb span{flex:1}
+.hb span{flex:none}
 .hw{display:grid;grid-template-columns:1fr repeat(7,22px) 38px;gap:9px 7px;align-items:center;margin-top:23px;font-size:13px}
 .hw .hh{font-size:11px;color:var(--muted);text-align:center;text-transform:uppercase}
 .hw .dt{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);margin:auto}
 .hw .dt.on{background:var(--accent);border-color:var(--accent)}
 .hw .ct{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
 .water{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:8px}
-.wbtn{display:inline-flex;align-items:center;gap:10px;height:49px;padding:0 26px;border-radius:999px;border:1px solid var(--wc);background:transparent;color:var(--wc);font:500 14px Montserrat,sans-serif;letter-spacing:.06em;cursor:pointer;transition:background .2s,transform .2s;-webkit-tap-highlight-color:transparent}
+.wbtn{display:inline-flex;align-items:center;gap:10px;height:49px;padding:0 26px;border-radius:999px;border:1px solid var(--wc);background:transparent;color:var(--wc);font:500 13px Montserrat,sans-serif;letter-spacing:.06em;cursor:pointer;transition:background .2s,transform .2s;-webkit-tap-highlight-color:transparent}
 .wbtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
 .wbtn:active{transform:scale(.96);background:rgba(159,216,255,.12)}
 .wg{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 11px;max-width:320px;min-height:26px}
 .wg svg{width:19px;height:25px;fill:none;stroke:var(--wc);stroke-width:1.5;stroke-linejoin:round;opacity:.3}
 .wg svg.f{fill:rgba(159,216,255,.55);opacity:1}
-.wl{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--wc)}
+.wl{display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--wc)}
 .wl .undo{width:auto;height:auto;border:0;background:none;padding:4px 8px;font-size:11px;letter-spacing:.1em;text-transform:none;text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
-.ring{position:relative;width:min(260px,76vw);aspect-ratio:1;margin:8px auto 0;border-radius:50%;overflow:hidden}
+.ring{position:relative;width:min(170px,50vw);aspect-ratio:1;margin:0 auto;border-radius:50%;overflow:hidden}
 .ring svg{width:100%;height:100%;display:block}
 .ring circle{fill:none;stroke-width:12}
 .ring .rb{stroke:rgba(255,255,255,.06)}
 .ring .ra{transition:stroke-dasharray .6s cubic-bezier(.3,.8,.3,1),transform .6s cubic-bezier(.3,.8,.3,1);transform-origin:120px 120px}
-.ring .rc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:26px;pointer-events:none;font-size:34px;font-weight:300;font-variant-numeric:tabular-nums}
+.ring .rc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:20px;pointer-events:none;font-size:31px;font-weight:300;font-variant-numeric:tabular-nums}
 .ring .rh{position:absolute;top:0;bottom:0;width:50%;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s}
 .ring .rh.l{left:0}.ring .rh.r{right:0}
 .ring .rh.l:active{background:radial-gradient(circle at 100% 50%,rgba(183,154,224,.16),transparent 70%)}
 .ring .rh.r:active{background:radial-gradient(circle at 0 50%,rgba(150,252,252,.16),transparent 70%)}
-.rl{display:flex;justify-content:space-between;align-items:center;max-width:300px;margin:14px auto 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.rl{display:flex;justify-content:space-between;align-items:center;max-width:260px;margin:8px auto 0;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
 .rl .undo{width:auto;height:auto;border:0;background:none;padding:4px 8px;font-size:11px;letter-spacing:.1em;text-transform:none;text-decoration:underline;text-underline-offset:3px}
 .th{padding:35px 21px 37px;display:flex;flex-direction:column;align-items:center;gap:15px;background:var(--card);border:1px solid var(--line);border-radius:23px;backdrop-filter:blur(7px)}
 .th .lb{font-size:13px;text-transform:uppercase;letter-spacing:.2em;font-weight:500}
@@ -128,13 +126,13 @@ details.more .log{padding:0 20px 14px}
 .bal .bar{height:9px}
 .bal p{font-size:13px;color:var(--muted);margin-top:9px;display:flex;justify-content:space-between}
 .log{display:flex;flex-direction:column}
-.ent{display:flex;gap:17px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line);font-size:15px;flex-wrap:wrap}
+.ent{display:flex;gap:17px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line);font-size:13px;flex-wrap:wrap}
 .ent .t{font-variant-numeric:tabular-nums;min-width:151px;color:var(--muted)}
 .ent .p{font-weight:bold;flex:1;min-width:111px}
 .ent .d{color:var(--muted);font-variant-numeric:tabular-nums}
 .ent button,.lk{background:none;border:none;color:var(--muted);text-decoration:underline;font-size:13px}
 .live{color:var(--accent)}
-.note{color:var(--muted);font-size:15px;padding:13px 0}
+.note{color:var(--muted);font-size:13px;padding:13px 0}
 .bar{height:15px;background:var(--surface);border-radius:999px;display:flex;overflow:hidden;gap:2px}
 .bar i{display:block;height:100%}
 .rep{display:grid;grid-template-columns:1fr auto auto;gap:7px 21px;align-items:center}
@@ -156,20 +154,20 @@ details.more .log{padding:0 20px 14px}
 .heat .hl{text-transform:uppercase;letter-spacing:.1em}
 .heat .cell{height:21px;border-radius:5px;background:var(--surface)}
 .axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:3px}
-.legend{display:flex;flex-wrap:wrap;gap:7px 17px;margin-top:15px;font-size:12px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:7px 17px;margin-top:15px;font-size:11px;color:var(--muted)}
 .legend span{display:inline-flex;gap:9px;align-items:center}
 .tl{margin-top:20px;position:relative}
 .tl .grid{position:absolute;left:0;right:0;top:0;bottom:22px;pointer-events:none}
 .tl .grid u{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.07)}
 .tl .grid u.now{background:rgba(150,252,252,.55);width:1px}
 .lane{position:relative;margin-bottom:15px}
-.lane .lh{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text,#fff);margin-bottom:6px}
+.lane .lh{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text,#fff);margin-bottom:6px}
 .lane .lh b{width:8px;height:8px;border-radius:50%;flex:none}
 .lane .lh span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lane .lh em{font-style:normal;font-size:12px;color:var(--muted)}
+.lane .lh em{font-style:normal;font-size:11px;color:var(--muted)}
 .lane .tr{position:relative;height:12px;background:rgba(255,255,255,.05);border-radius:999px}
 .lane .tr i{position:absolute;top:0;height:100%;min-width:6px;border-radius:999px}
-.tl .ax{position:relative;height:16px;font-size:11px;color:var(--muted)}
+.tl .ax{position:relative;height:16px;font-size:10px;color:var(--muted)}
 .tl .ax span{position:absolute;transform:translateX(-50%)}
 .tl .ax span:first-child{transform:none}.tl .ax span:last-child{transform:translateX(-100%)}
 .day{padding:25px 0;border-top:1px solid var(--line)}
@@ -195,11 +193,12 @@ dialog .acts{display:flex;gap:9px;margin-top:27px;flex-wrap:wrap}
 @media(max-width:731px){
   .hero{grid-template-columns:1fr;justify-items:center;gap:21px;padding:23px 19px}
   .donut{width:170px;height:170px}.donut .c{padding:0 38px}
-  .hero .k{justify-content:center;text-align:center}
+  .hero .k{text-align:center;width:100%}
+  .hero .k b{justify-content:center}
   .row{gap:0 11px;padding:17px}
-  .name{font-size:16px;gap:11px}
-  .time{font-size:15px;min-width:0}
-  .go{min-width:0;height:39px;padding:0 19px;font-size:13px}
+  .name{font-size:13px;gap:11px}
+  .time{font-size:13px;min-width:0}
+  .go{min-width:0;height:39px;padding:0 19px;font-size:11px}
   .mini{margin:13px 0 0}
   .th .n{font-size:55px}
   .heat{grid-template-columns:36px repeat(15,1fr);gap:2px}.heat .hl{font-size:10px}
@@ -248,7 +247,7 @@ dialog .acts{display:flex;gap:9px;margin-top:27px;flex-wrap:wrap}
     <h2>Daily habits</h2>
     <div class="habits" id="habits"></div>
 
-    <details class="more" id="moreToday" style="margin-top:56px"><summary>Details · sessions start — end</summary>
+    <details class="more" id="moreToday"><summary>Details</summary>
       <div class="log" id="todayLog"></div></details>
 
   </section>
@@ -452,7 +451,7 @@ function renderToday(){
   const top=ks[0];
   $("todayHero").innerHTML='<div class="donut">'+donutSvg(ks.map(k=>({c:PM[k].c,v:st.per[k].ms})),st.total)+'<div class="c"><b>'+ks.length+'</b>'+(ks.length===1?"project":"projects")+' today</div></div>'
     +'<div><div class="k"><div>active work<b class="a" id="heroTotal">'+dur(st.total)+'</b></div><div>online<b>'+(st.has?durShort(st.wall):"—")+'</b></div></div>'
-    +'<div class="k" style="margin-top:19px"><div>first start<b>'+(st.has?hm(st.first):"—")+'</b></div><div>last stop<b>'+(st.has?hm(st.last):"—")+'</b></div>'+(top?'<div>most time<b style="font-size:14px;color:'+PM[top].c+'">'+PM[top].name+'</b></div>':'')+(st.exTotal?'<div>practices, separate<b>'+durShort(st.exTotal)+'</b></div>':'')+'</div>'+(ks.length?legendHtml(st.per,st.total):'')+'</div>';
+    +'<div class="k" style="margin-top:19px"><div>first start<b>'+(st.has?hm(st.first):"—")+'</b></div><div>last stop<b>'+(st.has?hm(st.last):"—")+'</b></div>'+(top?'<div>most time<b style="font-size:13px;color:'+PM[top].c+'">'+PM[top].name+'</b></div>':'')+(st.exTotal?'<div>practices<b>'+durShort(st.exTotal)+'</b></div>':'')+'</div>'+(ks.length?legendHtml(st.per,st.total):'')+'</div>';
   const t=thoughtStats(d0,d0+DAY);$("nPos").textContent=t.pos;$("nNeg").textContent=t.neg;drawRing(t);drawWater(t.water);drawHabits(t.hab);$("todayBal").innerHTML=balHtml(t);$("statsBal").innerHTML=balHtml(t);
   const items=[];for(const pid in st.pa)for(const it of st.pa[pid].items)items.push({pid,...it});
   items.sort((a,b)=>b.s-a.s);
@@ -480,8 +479,8 @@ function renderWeek(){
   if(grand){
     const top=order[0],activeDays=stats.filter(s=>s.has).length;
     h+='<div class="hero"><div class="donut">'+donutSvg(order.map(p=>({c:p.c,v:tot[p.id]})),grand)+'<div class="c"><b>'+durShort(grand).replace(" min","m").replace("h ","h ")+'</b>this week</div></div>'
-      +'<div><div class="k"><div>active work<b class="a">'+durShort(grand)+'</b></div><div>online<b>'+durShort(wall)+'</b></div></div>'
-      +'<div class="k" style="margin-top:19px"><div>active days<b>'+activeDays+'</b></div><div>most time<b style="font-size:14px;color:'+top.c+'">'+top.name+'</b></div>'+(exWeek?'<div>practices, separate<b>'+durShort(exWeek)+'</b></div>':'')+'</div></div></div>';
+      +'<div><div class="k"><div>avg active / day<b class="a">'+durShort(grand/Math.max(activeDays,1))+'</b></div><div>total active<b>'+durShort(grand)+'</b></div><div>avg online / day<b class="a">'+durShort(wall/Math.max(activeDays,1))+'</b></div><div>total online<b>'+durShort(wall)+'</b></div></div>'
+      +'<div class="k" style="margin-top:19px"><div>active days<b>'+activeDays+'</b></div><div>most time<b style="font-size:13px;color:'+top.c+'">'+top.name+'</b></div>'+(exWeek?'<div>practices<b>'+durShort(exWeek)+'</b></div>':'')+'</div></div></div>';
 
     h+='<h2>Who took how much</h2><div class="rep">';
     for(const p of order){const pc=tot[p.id]/grand*100;
@@ -522,7 +521,7 @@ function renderWeek(){
     h+='<div class="cols" style="margin-top:31px">'+tdays.map(x=>'<div class="cl"><span class="v">'+(x.pos+x.neg?x.pos+" / "+x.neg:"")+'</span><div class="pair"><i style="height:'+x.pos/mt*117+'px;background:var(--pos)"></i><i style="height:'+x.neg/mt*117+'px;background:var(--neg)"></i></div></div>').join("")+'</div><div class="xl">'+days.map(d=>'<span>'+WD[new Date(d).getDay()]+' '+new Date(d).getDate()+'</span>').join("")+'</div>';
   }
   const wd=days.map(d=>thoughtStats(d,d+DAY).water),wt=wd.reduce((a,b)=>a+b,0),wm=Math.max(...wd,1);
-  if(wt){h+='<h2>Water</h2><div class="hero"><div class="k"><div>total this week<b style="color:var(--wc)">'+wt+'</b></div><div>daily average<b>'+(wt/7).toFixed(1)+'</b></div></div></div><div class="cols" style="margin-top:31px">'+wd.map(x=>'<div class="cl"><span class="v">'+(x||"")+'</span><div class="pair"><i style="height:'+x/wm*117+'px;background:var(--wc);width:48%;border-radius:5px 5px 0 0"></i></div></div>').join("")+'</div><div class="xl">'+days.map(d=>'<span>'+WD[new Date(d).getDay()]+' '+new Date(d).getDate()+'</span>').join("")+'</div>'}
+  if(wt){h+='<h2>Water</h2><div class="hero"><div class="k"><div>daily average<b style="color:var(--wc)">'+(wt/Math.max(wd.filter(x=>x).length,1)).toFixed(1)+'</b></div><div>total this week<b>'+wt+'</b></div></div></div><div class="cols" style="margin-top:31px">'+wd.map(x=>'<div class="cl"><span class="v">'+(x||"")+'</span><div class="pair"><i style="height:'+x/wm*117+'px;background:var(--wc);width:48%;border-radius:5px 5px 0 0"></i></div></div>').join("")+'</div><div class="xl">'+days.map(d=>'<span>'+WD[new Date(d).getDay()]+' '+new Date(d).getDate()+'</span>').join("")+'</div>'}
   const hd=days.map(d=>thoughtStats(d,d+DAY).hab);
   if(hd.some(x=>Object.keys(x).length)){h+='<h2>Habits</h2><div class="hw"><span></span>'+days.map(d=>'<span class="hh">'+WD[new Date(d).getDay()].slice(0,2)+'</span>').join("")+'<span></span>'
     +HABITS.map(b=>{const k="h:"+b.id;return '<span>'+b.name+'</span>'+hd.map(x=>'<i class="dt'+(x[k]?' on':'')+'"></i>').join("")+'<span class="ct">'+hd.filter(x=>x[k]).length+'/7</span>'}).join("")+'</div>'}
