@@ -317,16 +317,16 @@ dialog .acts{display:flex;gap:9px;margin-top:27px;flex-wrap:wrap}
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){draw(0)}else{(function f(t){draw(t);requestAnimationFrame(f)})(0)}
 })();
 const PROJECTS=[
-  {id:"vlog",name:"Vlog “Gates of Transition”",main:1,c:"#96FCFC"},
-  {id:"sakral",name:"Sacral",main:1,c:"#F4F8FB"},
-  {id:"portal",name:"Ye Shi Portal",main:1,c:"#7F9BE0"},
-  {id:"perehody",name:"Transitions",main:1,c:"#B79AE0"},
+  {id:"vlog",name:"Влог «Врата перехода»",main:1,c:"#96FCFC"},
+  {id:"sakral",name:"Сакрал",main:1,c:"#F4F8FB"},
+  {id:"portal",name:"Портал Ye Shi",main:1,c:"#7F9BE0"},
+  {id:"perehody",name:"Переходы",main:1,c:"#B79AE0"},
   {id:"tcm",name:"TCM",main:1,c:"#5BC0EB"},
   {id:"body",name:"Body practices",c:"#8FD3A8",ex:1},
   {id:"prac2",name:"Practices",c:"#4FD1C5",ex:1},
   {id:"practice",name:"Knowledge",c:"#A9B7C6",ex:1},
   {id:"creative",name:"Creativity",c:"#D6C4FF"},
-  {id:"vibe",name:"Vibe coding for myself",c:"#8EC5FF",ex:1}
+  {id:"vibe",name:"Vibe coding",c:"#8EC5FF",ex:1}
 ];
 const PM=Object.fromEntries(PROJECTS.map(p=>[p.id,p]));
 const $=id=>document.getElementById(id);
