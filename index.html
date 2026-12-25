@@ -58,8 +58,8 @@ h2 .hint{font-weight:normal;color:var(--muted);font-size:13px;letter-spacing:0}
 .name{font-weight:bold;font-size:13px;min-width:0;display:flex;align-items:center;gap:13px}
 .name i{width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
 .time{grid-column:2;font-size:13px;font-weight:normal;font-variant-numeric:tabular-nums;min-width:151px;text-align:right}
-.go{grid-column:3;min-width:121px;height:45px;padding:0 29px;border-radius:999px;border:none;background:var(--accent);color:var(--accent-text);font-weight:bold;font-size:11px;box-shadow:0 10px 39px -9px rgba(150,252,252,.45);transition:transform .2s,box-shadow .2s}
-.go:hover{transform:translateY(-2px);box-shadow:0 0 0 7px rgba(150,252,252,.13),0 15px 49px -9px rgba(150,252,252,.59)}
+.go{grid-column:3;min-width:121px;height:45px;padding:0 29px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-weight:bold;font-size:11px;box-shadow:none;transition:transform .2s,background .2s}
+.go:hover{background:rgba(150,252,252,.1)}
 .row.on{border-color:var(--accent);background:rgba(150,252,252,.07);box-shadow:0 0 31px -11px var(--accent)}
 .row.on .go{background:transparent;color:var(--text);border:1px solid var(--text);box-shadow:none}
 .row.on .time{color:var(--accent)}
