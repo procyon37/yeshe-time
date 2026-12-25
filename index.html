@@ -481,7 +481,7 @@ function renderWeek(){
     const top=order[0],activeDays=stats.filter(s=>s.has).length;
     h+='<div class="hero"><div class="donut">'+donutSvg(order.map(p=>({c:p.c,v:tot[p.id]})),grand)+'<div class="c"><b>'+durShort(grand).replace(" min","m").replace("h ","h ")+'</b>this week</div></div>'
       +'<div><div class="k"><div>avg active / day<b class="a">'+durShort(grand/Math.max(activeDays,1))+'</b></div><div>total active<b>'+durShort(grand)+'</b></div><div>avg online / day<b class="a">'+durShort(wall/Math.max(activeDays,1))+'</b></div><div>total online<b>'+durShort(wall)+'</b></div></div>'
-      +'<div class="k" style="margin-top:19px"><div>active days<b>'+activeDays+'</b></div><div>most time<b style="font-size:13px;color:'+top.c+'">'+top.name+'</b></div>'+(exWeek?'<div>practices<b>'+durShort(exWeek)+'</b></div>':'')+'</div></div></div>';
+      +'<div class="k" style="margin-top:19px"><div>active days<b>'+activeDays+'</b></div><div>most time<b style="font-size:13px;color:'+top.c+'">'+top.name+'</b></div>'+(exWeek?'<div>avg practices/day<b>'+durShort(exWeek/Math.max(stats.filter(s=>s.exTotal>0).length,1))+'</b></div><div>total practices<b>'+durShort(exWeek)+'</b></div>':'')+'</div></div></div>';
 
     h+='<h2>Who took how much</h2><div class="rep">';
     for(const p of order){const pc=tot[p.id]/grand*100;
